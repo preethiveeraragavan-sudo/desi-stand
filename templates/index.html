@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DESI STAND | Fashion E-Commerce</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  </head>
+  <body>
+    <header>
+<nav class="navbar">
+
+    <div class="logo">
+        <a href="#home">DESI STAND</a>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#new">New In</a></li>
+        <li><a href="#women">Women</a></li>
+        <li><a href="#men">Men</a></li>
+        <li><a href="#kids">Kids</a></li>
+        <li><a href="#accessories">Accessories</a></li>
+        <li><a href="#sale">Sale</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <input type="text" placeholder="Search">
+        <a href="/cart">🛒</a>
+        <a href="#">👤</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+</nav>
+    </header>
+
+    <main>
+<section id="home">
+
+    <div class="hero-content">
+
+        <h1>Timeless South. Modern Stand.</h1>
+
+        <p>
+            Every thread has a story. Desi Stand revives the South's forgotten fashion—one piece, one legacy at a time.
+        </p>
+
+        <a href="#products" class="shop-btn">Shop Now</a>
+
+    </div>
+
+</section> 
+
+      <section id="new">
+    <h2>New Arrivals</h2>
+
+    <div>
+
+        <article>
+             <img src="{{ url_for('static', filename='images/kanchipuram silk saree.jpg') }}" alt="Kanchipuram Silk Saree">
+            <h3>Kanchipuram Silk Saree</h3>
+            <p>Traditional silk sarees with elegant designs.</p>
+        </article>
+
+        <article>
+             <img src="{{ url_for('static', filename='images/south indian-kurthi.jpg') }}" alt="South Cotton Kurti">
+            <h3>South Cotton Kurti</h3>
+            <p>Comfortable cotton wear for everyday elegance.</p>
+        </article>
+
+        <article>
+             <img src="{{ url_for('static', filename='images/temple-jewellery.jpg') }}" alt="Temple Jewellery Set">
+            <h3>Temple Jewellery Set</h3>
+            <p>Classic jewellery inspired by South Indian heritage.</p>
+        </article>
+
+    </div>
+</section>
+
+ <section id="women">
+    <h2>Women's Collection</h2>
+
+    <div>
+
+        <article>
+            <img src="{{ url_for('static', filename='images/woman-category.jpg') }}" alt="Women's Collection">
+            <h3>Designer Saree</h3>
+            <p>Stylish sarees designed for modern women.</p>
+        </article>
+
+        <article>
+            <img src="{{ url_for('static', filename='images/lehenga-1.jpg') }}" alt="Elegant Kurti">
+            <h3>Elegant Kurti</h3>
+            <p>Graceful kurtas for a touch of sophistication.</p>
+        </article>
+
+        <article>
+            <img src="{{ url_for('static', filename='images/anarkali.jpg') }}" alt="Anarkali Dress">
+            <h3>Anarkali Dress</h3>
+            <p>Flattering anarkali dresses for a timeless look.</p>
+        </article>
+
+      </div>
+</section>
+
+<section id="men">
+    <h2>Men's Collection</h2>
+
+    <div>
+
+        <article>
+            <img src="{{ url_for('static', filename='images/men-category.jpg') }}" alt="Men's Collection">
+            <h3>Traditional Veshti</h3>
+            <p>Classic men's wear with a modern twist.</p>
+        </article>
+
+        <article>
+            <img src="{{ url_for('static', filename='images/linen-shirt.jpg') }}" alt="Linen Shirt">
+            <h3>Linen Shirt</h3>
+            <p>Lightweight and breathable for everyday wear.</p>
+        </article>
+
+        <article>
+            <img src="{{ url_for('static', filename='images/cotton-kurta.jpg') }}" alt="Cotton Kurta">
+            <h3>Cotton Kurta</h3>
+            <p>Comfortable and stylish for everyday wear.</p>
+        </article>
+
+    </div>
+</section>
+
+<section id="kids">
+    <h2>Kids' Collection</h2>
+
+    <div>
+
+        <article>
+            <img src="{{ url_for('static', filename='images/kids-category.jpg') }}" alt="Kids Ethnic Wear">
+            <h3>Kids Ethnic Wear</h3>
+        </article>
+
+        <article>
+            <img src="{{ url_for('static', filename='images/girls-party.jpg') }}" alt="Girls Party Dress">
+            <h3>Girls Party Dress</h3>
+        </article>
+
+        <article>
+            <img src="{{ url_for('static', filename='images/boys-cotton-shirt.jpg') }}" alt="Boys Cotton Shirt">
+            <h3>Boys Cotton Shirt</h3>
+        </article>
+
+    </div>
+</section> 
+
+<section id="accessories">
+    <h2>Accessories</h2>
+
+    <div>
+
+        <article>
+            <img src="{{ url_for('static', filename='images/handbag.jpg') }}" alt="Leather Handbag">
+            <h3>Leather Handbag</h3>
+        </article>
+
+        <article>
+            <img src="{{ url_for('static', filename='images/necklace.jpg') }}" alt="Temple Necklace">
+            <h3>Temple Necklace</h3>
+        </article>
+
+        <article>
+            <img src="{{ url_for('static', filename='images/bangles.jpg') }}" alt="Traditional Bangles">
+            <h3>Traditional Bangles</h3>
+        </article>
+
+    </div>
+</section>
+
+<section id="sale">
+    <h2>Special Offers</h2>
+
+    <div>
+
+        <article>
+             <img src="{{ url_for('static', filename='images/woman-category.jpg') }}" alt="Women's Collection">
+            <h3>Flat 30% Off on Sarees</h3>
+        </article>
+
+        <article>
+             <img src="{{ url_for('static', filename='images/buy 2 get 1 kurthi.jpg') }}" alt="South Cotton Kurti">
+             <h3>Buy 2 Kurtis, Get 1 Free</h3>
+        </article>
+
+        <article>
+             <img src="{{ url_for('static', filename='images/festival-dress.jpg') }}" alt="Elegant Kurti">
+            <h3>Festival Collection Sale</h3>
+        </article>
+
+    </div>
+</section>
+
+<section id="products">
+    <h2>Featured Products</h2>
+
+    <div>
+        {% for product in products %}
+        <article>
+            <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.product_name }}">
+
+            <h3>{{ product.product_name }}</h3>
+
+            <p>{{ product.product_description }}</p>
+
+            <p class="price">₹{{ product.price }}</p>
+
+        <a href="/add_to_cart/{{ product.id }}">
+    <button class="cart-btn">Add to Cart</button>
+</a>    
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="about">
+
+    <h2>About DESI STAND</h2>
+
+    <div class="about-container">
+
+        <div class="about-image">
+            <img src="{{ url_for('static', filename='images/about.jpg') }}" alt="About DESI STAND">
+        </div>
+
+        <div class="about-text">
+
+            <h3>Tradition Meets Modern Fashion</h3>
+
+            <p>
+                DESI STAND celebrates the timeless beauty of South Indian fashion by blending
+                traditional craftsmanship with modern style. Our collections are designed to
+                preserve heritage while offering comfort, elegance, and confidence for every generation.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+
+    <p>Email: support@desistand.com</p>
+
+    <p>Phone: +91 1234567890 </p>
+
+    <p>Location: Coimbatore, Tamil Nadu</p>
+</section>
+
+    </main>
+
+    <footer>
+      <p>&copy; 2026 DESI STAND. Fashion made for every moment.</p>
+    </footer>
+  </body>
+</html>
