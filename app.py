@@ -1,7 +1,8 @@
-from flask import Flask, render_template, request, redirect
+from flask import Flask, render_template, request, redirect, session
 import mysql.connector
 
 app = Flask(__name__)
+app.secret_key = "desi_stand_secret_key"
 
 db = mysql.connector.connect(
     host="localhost",
@@ -34,6 +35,7 @@ def login():
         user = cursor.fetchone()
 
         if user:
+            session["user-id"] = user["id"]
             return redirect("/home")
         else:
             return "Invalid Email/Mobile or Password"
@@ -72,6 +74,10 @@ VALUES (%s, %s, %s, %s)
 
 @app.route('/home')
 def home():
+
+    if "user-id" not in session:
+        return redirect("/")
+    
     cursor.execute("SELECT * FROM products_desi")
     products = cursor.fetchall()
     return render_template("index.html", products=products)
@@ -80,14 +86,20 @@ def home():
 @app.route("/add_to_cart/<int:id>")
 def add_to_cart(id):
 
-    sql = "INSERT INTO cart(product_id) VALUES(%s)"
-    cursor.execute(sql, (id,))
+    if "user-id" not in session:
+        return redirect("/")
+
+    sql = "INSERT INTO cart(user_id, product_id) VALUES(%s, %s)"
+    cursor.execute(sql, (session["user-id"], id))
     db.commit()
 
     return redirect("/cart")
 
 @app.route("/remove_from_cart/<int:cart_id>")
 def remove_from_cart(cart_id):
+
+    if "user-id" not in session:
+        return redirect("/")
 
     sql = "DELETE FROM cart WHERE id=%s"
     values = (cart_id,)
@@ -100,6 +112,9 @@ def remove_from_cart(cart_id):
 @app.route("/cart")
 def cart():
 
+    if "user-id" not in session:
+        return redirect("/")
+
     sql = """
     SELECT cart.id,
            products_desi.product_name,
@@ -109,15 +124,19 @@ def cart():
     FROM cart
     JOIN products_desi
     ON cart.product_id = products_desi.id
+    where cart.user_id = %s
     """
 
-    cursor.execute(sql)
+    cursor.execute(sql, (session["user-id"],))
     cart_items = cursor.fetchall()
 
     return render_template("cart.html", cart_items=cart_items)
 
 @app.route("/logout")
 def logout():
+
+    session.clear()
+
     return redirect("/")
 
 
